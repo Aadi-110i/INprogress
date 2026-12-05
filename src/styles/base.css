@@ -1,0 +1,304 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   AADARSH SHARMA — design system
+   Palette: bleached silk / black olive / burnt orange, with moss + gold.
+   Type:    Space Grotesk (display) + Space Mono (technical meta).
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* precision cursor — native, so it never lags behind the pointer */
+  --cursor-dot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Ccircle cx='8' cy='8' r='3.2' fill='%23111111' stroke='white' stroke-width='1.2'/%3E%3C/svg%3E") 8 8,
+    auto;
+  --cursor-small: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Ccircle cx='8' cy='8' r='2.2' fill='%23111111' stroke='white' stroke-width='1.2'/%3E%3C/svg%3E") 8 8,
+    auto;
+
+  /* colour */
+  --paper: #f4f1ea;
+  --silk: #f2efe8;
+  --ink: #0f0f0f;
+  --ink-soft: #2a2a28;
+  --accent: #eb5e28;
+  --gold: #d9a441;
+  --moss: #1d6b45;
+  --night: #050b18;
+  --rule: rgba(15, 15, 15, 0.09);
+
+  /* type */
+  --font-display: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-tech: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --fs-hero: clamp(2.8rem, 9.4vw, 9.5rem);
+  --fs-title: clamp(2.4rem, 8.2vw, 8.2rem);
+  --fs-mtitle: clamp(1.7rem, 4.6vw, 4.2rem);
+  --fs-semi: clamp(1.2rem, 2.2vw, 2rem);
+  --fs-text: clamp(0.95rem, 1.05vw, 1.1rem);
+  --fs-meta: 0.7rem;
+  --ls-title: -0.06em;
+  --ls-mtitle: -0.05em;
+
+  /* layout */
+  --page-x: clamp(1.25rem, 4vw, 5rem);
+  --gutter: clamp(0.75rem, 1.6vw, 1.6rem);
+  --header-h: 62px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snap: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: auto;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--fs-text);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body.is-locked {
+  overflow: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ── precision cursor ────────────────────────────────────────────────────── */
+
+:root[data-sky='night'] {
+  --cursor-dot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Ccircle cx='8' cy='8' r='3.2' fill='white' stroke='%23111111' stroke-width='1.2'/%3E%3C/svg%3E") 8 8,
+    auto;
+  --cursor-small: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Ccircle cx='8' cy='8' r='2.2' fill='white' stroke='%23111111' stroke-width='1.2'/%3E%3C/svg%3E") 8 8,
+    auto;
+}
+
+@media (pointer: fine) {
+  html,
+  body,
+  a,
+  button,
+  input,
+  [role='button'] {
+    cursor: var(--cursor-dot);
+  }
+
+  :root[data-dot='small'] body,
+  :root[data-dot='small'] a,
+  :root[data-dot='small'] button,
+  :root[data-dot='small'] [role='button'] {
+    cursor: var(--cursor-small);
+  }
+
+  :root[data-dot='none'] body,
+  :root[data-dot='none'] a,
+  :root[data-dot='none'] button,
+  :root[data-dot='none'] [role='button'] {
+    cursor: none;
+  }
+}
+
+/* ── the sky-time switch breathes ────────────────────────────────────────── */
+
+@keyframes sky-time-pulse {
+  0%,
+  to {
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, currentColor 20%, transparent),
+      0 0 10px 0 color-mix(in srgb, currentColor 8%, transparent);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, currentColor 42%, transparent),
+      0 0 18px 2px color-mix(in srgb, currentColor 22%, transparent);
+  }
+}
+
+.sky-time-glow {
+  animation: 3.6s ease-in-out infinite sky-time-pulse;
+}
+
+/* ── typographic roles ──────────────────────────────────────────────────── */
+
+.t-display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: var(--ls-title);
+  line-height: 0.86;
+}
+
+.t-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--fs-title);
+  letter-spacing: var(--ls-title);
+  line-height: 0.88;
+}
+
+.t-mtitle {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--fs-mtitle);
+  letter-spacing: var(--ls-mtitle);
+  line-height: 0.95;
+}
+
+.t-meta {
+  font-family: var(--font-tech);
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+.t-mono {
+  font-family: var(--font-tech);
+  font-size: 0.82rem;
+  letter-spacing: 0.01em;
+  line-height: 1.5;
+}
+
+.t-body {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: -0.005em;
+}
+
+/* ── page frame ─────────────────────────────────────────────────────────── */
+
+.page {
+  padding-inline: var(--page-x);
+}
+
+.rules {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(to right, var(--rule) 1px, transparent 1px);
+  background-size: calc(100% / 12) 100%;
+  background-position: var(--page-x) 0;
+  background-repeat: repeat-x;
+}
+
+.grain {
+  position: fixed;
+  inset: -50%;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.045;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ── shared atoms ───────────────────────────────────────────────────────── */
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  font-family: var(--font-tech);
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+
+.underline-link {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  transition: color 0.25s var(--ease-out);
+}
+
+.underline-link:hover {
+  color: var(--accent);
+}
+
+.pill {
+  display: inline-block;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 0.35em 0.9em;
+  font-family: var(--font-tech);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ── reveal primitives (driven by framer-motion) ────────────────────────── */
+
+.mask-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
