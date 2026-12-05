@@ -1,0 +1,17 @@
+{
+  "name": "Aadarsh Sharma — Creative Developer",
+  "short_name": "Aadarsh",
+  "description": "Websites and stores that sell, 3D people remember, and automation that gives your team its time back.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f1ea",
+  "theme_color": "#f4f1ea",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
