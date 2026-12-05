@@ -1,0 +1,52 @@
+{
+  "requests": [
+    {
+      "prompt": "Painterly sky texture for a 3D environment dome: pale warm blue daytime sky with scattered soft cumulus clouds, visible oil-paint brush texture, gentle haze toward the horizon, calm and slightly nostalgic, no sun, no birds, no text, no characters",
+      "aspect_ratio": "16:9",
+      "area": "2K",
+      "n": 1,
+      "output_format": "jpeg",
+      "output_file": "sky-painted.jpg"
+    },
+    {
+      "prompt": "Seamless top-down texture of lush green moss growing over damp dark soil, with tiny grass blades, small pebbles and clover, soft even daylight, tactile macro realism with a hint of stylization, no shadows from objects, no text",
+      "aspect_ratio": "16:9",
+      "area": "2K",
+      "n": 1,
+      "output_format": "jpeg",
+      "output_file": "moss-ground.jpg"
+    },
+    {
+      "prompt": "Abstract 3D render for an editorial project cover: soft cream paper landscape with one burnt-orange sphere casting a long shadow, minimal art direction, matte materials, gentle daylight, print-like grain, no text, no letters, no logos",
+      "aspect_ratio": "3:2",
+      "area": "2K",
+      "n": 1,
+      "output_format": "jpeg",
+      "output_file": "work-01.jpg"
+    },
+    {
+      "prompt": "Abstract 3D render for an editorial project cover: charcoal twisted metal ribbon sculpture on a cream backdrop with burnt-orange rim light, minimal art direction, matte surface, studio lighting, print-like grain, no text, no letters, no logos",
+      "aspect_ratio": "3:2",
+      "area": "2K",
+      "n": 1,
+      "output_format": "jpeg",
+      "output_file": "work-02.jpg"
+    },
+    {
+      "prompt": "Abstract 3D render for an editorial project cover: a stack of translucent frosted glass slabs floating above a cream background with burnt-orange caustics, minimal art direction, soft studio light, print-like grain, no text, no letters, no logos",
+      "aspect_ratio": "3:2",
+      "area": "2K",
+      "n": 1,
+      "output_format": "jpeg",
+      "output_file": "work-03.jpg"
+    },
+    {
+      "prompt": "Minimal editorial poster for a developer portfolio cover: cream paper background with faint vertical column rules, one large burnt-orange circle, bold charcoal geometric blocks, generous negative space, high contrast, print-like grain, no readable words, no letters, no logos",
+      "aspect_ratio": "16:9",
+      "area": "2K",
+      "n": 1,
+      "output_format": "jpeg",
+      "output_file": "og-cover.jpg"
+    }
+  ]
+}
