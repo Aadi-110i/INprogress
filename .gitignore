@@ -1,0 +1,12 @@
+node_modules
+dist
+*.log
+*.err.log
+.DS_Store
+.vite
+
+# local tooling (portable Blender used by scripts/convert-all.ps1)
+tools
+
+# large source assets — the converted public/models/*.glb are what ships
+3dmodels
